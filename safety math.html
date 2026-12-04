@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>网络空间安全数学基础 · 知识点速查</title>
+<style>
+:root{
+  --bg:#FFFFFF; --surface:#F7F9FC; --border:#E5E7EB;
+  --text:#1A2230; --text2:#4A5568; --hint:#8B97A8;
+  --blue:#185FA5; --blue-dark:#0C447C; --blue-bg:#E6F1FB;
+  --red:#A32D2D; --red-bg:#FCEBEB; --red-border:#F09595;
+}
+*{box-sizing:border-box;}
+body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;line-height:1.6;}
+.wrap{max-width:720px;margin:0 auto;padding:24px 20px 48px;}
+header h1{font-size:20px;font-weight:600;margin:0 0 4px;color:var(--blue-dark);}
+header p{font-size:13px;color:var(--text2);margin:0 0 16px;}
+.toolbar{display:flex;gap:8px;margin:0 0 16px;}
+.toolbar button{font-size:13px;padding:6px 14px;border:0.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--blue);cursor:pointer;}
+.toolbar button:hover{border-color:var(--blue);}
+details{border:0.5px solid var(--border);border-radius:8px;margin:0 0 8px;background:var(--bg);}
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:11px 14px;font-size:14px;font-weight:600;color:var(--blue-dark);}
+summary::-webkit-details-marker{display:none;}
+.ar{display:inline-block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);transition:transform .15s;flex:0 0 auto;margin-right:2px;}
+details[open]>summary .ar{transform:rotate(45deg);}
+.lvl1>summary{background:var(--blue-bg);border-radius:8px;}
+.lvl2{margin:0;border:none;border-top:0.5px solid var(--border);border-radius:0;}
+.lvl2>summary{font-size:13px;font-weight:600;color:var(--text);padding:9px 14px 9px 34px;}
+.lvl2[open]>summary{background:var(--surface);}
+.lvl2>div{padding:4px 16px 12px 34px;}
+.def{font-size:13px;line-height:1.65;color:var(--text);margin:0 0 8px;}
+.ex{font-size:13px;line-height:1.65;color:var(--text2);background:var(--surface);border-radius:8px;padding:8px 12px;margin:0;}
+.hard{display:inline-block;font-size:11px;color:var(--red);background:var(--red-bg);border:0.5px solid var(--red-border);border-radius:4px;padding:0 5px;margin-left:6px;font-weight:600;}
+.kno{color:var(--blue);font-weight:600;}
+footer{font-size:12px;color:var(--hint);margin-top:20px;text-align:center;}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>网络空间安全数学基础 · 知识点速查</h1>
+<p>六大类 21 个知识点，点击展开查看「定义 + 例题」。红色「难点」标签为最易失分概念，优先复习。</p>
+</header>
+<div class="toolbar">
+<button onclick="setAll(true)">全部展开</button>
+<button onclick="setAll(false)">全部收起</button>
+</div>
+
+<details class="lvl1" open><summary><span class="ar"></span>一、整数同余与剩余类<span class="hard">含 1 个难点</span></summary>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">①</span> 同余与最小非负剩余</summary><div>
+<p class="def">a ≡ b (mod m) 指 m 整除 a−b。最小非负剩余：写 a = qm + r（0 ≤ r ＜ m），r 即答案。</p>
+<p class="ex">例：38 − 5×17 = −47 = −6×9 + 7，故模 9 最小非负剩余为 7。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">②</span> 同余条件合并<span class="hard">难点</span></summary><div>
+<p class="def">差同时被 m、n 整除，则被 lcm(m,n) 整除（不是 mn）。只有 m、n 互素时 lcm = mn。</p>
+<p class="ex">例：m ≡ n(mod4) 且 (mod6) ⟹ mod12；反例 m−n=12 满足 mod4、mod6，但不满足 mod24。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">③</span> 一次同余方程 ax ≡ b</summary><div>
+<p class="def">d = gcd(a,m)：有解 ⇔ d 整除 b；有解时约简求解，模 m 下共 d 个解。域中 a≠0 时 x = a⁻¹b。</p>
+<p class="ex">例：F₁₁ 中 7u = 3，7⁻¹ = 8，u = 3×8 = 24 ≡ 2。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">④</span> 模幂的周期</summary><div>
+<p class="def">aᵀ ≡ 1 时，k = qT + r ⟹ aᵏ ≡ aʳ。群中元素的阶就是最小的正周期。</p>
+<p class="ex">例：g 阶为 3，则 g⁸ = g^(2×3+2) = g²。</p>
+</div></details>
+</details>
+
+<details class="lvl1"><summary><span class="ar"></span>二、群、陪集与置换<span class="hard">含 1 个难点</span></summary>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑤</span> 子群判别</summary><div>
+<p class="def">非空 H 是子群 ⇔ 任意 a,b ∈ H 有 ab⁻¹ ∈ H。取 a=b 得单位元 e ∈ H。</p>
+<p class="ex">例：nZ 是 Z 的子群，因 ma − na = (m−n)a ∈ nZ。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑥</span> 阶与群方程</summary><div>
+<p class="def">ord([a]ₘ) = m/gcd(a,m)；解 xa = bc ⟹ x = bc·a⁻¹（右乘，左右别反）。</p>
+<p class="ex">例：Z₁₅ 中 ord([6]) = 15/gcd(6,15) = 5。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑦</span> 陪集与拉格朗日定理<span class="hard">难点</span></summary><div>
+<p class="def">aH = bH ⇔ a⁻¹b ∈ H（加法群 b−a∈H）；有限群 |G| = [G:H]·|H|。</p>
+<p class="ex">例：证 a⁻¹b∈H ⟹ 令 h=a⁻¹b，则 b=ah，bH=(ah)H=a(hH)=aH。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑧</span> 置换复合与阶</summary><div>
+<p class="def">阶 = 各不相交轮换长度的 lcm；r 个固定点可组 r(r−1)/2 个对换。</p>
+<p class="ex">例：α=(146),β=(24)，先右后左得 αβ=(1426)，阶 4。</p>
+</div></details>
+</details>
+
+<details class="lvl1"><summary><span class="ar"></span>三、群同态与商群<span class="hard">含 1 个难点</span></summary>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑨</span> 核、像与原像<span class="hard">难点</span></summary><div>
+<p class="def">ker(f) = {g : f(g)=e′}；f(a)=f(b) ⇔ a⁻¹b ∈ ker(f)。「恰有 k 个元素映到单位元」即 |ker f|=k。</p>
+<p class="ex">例：f:Z₆→Z₃，f([x])=[x mod 3]，ker = {[0],[3]}，|ker| = 2。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑩</span> 群同态基本定理</summary><div>
+<p class="def">|f(G)| = |G|/|ker f|；原像 = 特解 + 核。同态由生成元的像唯一决定。</p>
+<p class="ex">例：T:Z₁₈→Z₉，T([1])=[3]，则 T([k])=[3k]₉，[6] 原像为 k=2,5,8,11,14,17。</p>
+</div></details>
+</details>
+
+<details class="lvl1"><summary><span class="ar"></span>四、环、逆元与理想</summary>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑪</span> 逆元与零因子</summary><div>
+<p class="def">Zₘ 中 [a] 有乘法逆元 ⇔ gcd(a,m)=1；零因子：非零 x 使 ax=0（可为其自身）。</p>
+<p class="ex">例：Z₂₅ 中 [5]² = [25] = [0] 但 [5]≠[0]，故 [5] 是零因子。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑫</span> 有限域中的方程</summary><div>
+<p class="def">域 Fₚ 中 a≠0 必可逆，ax = b 有唯一解 x = a⁻¹b。</p>
+<p class="ex">例：F₇ 中 3x = 2，3⁻¹ = 5，x = 2×5 = 10 ≡ 3。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑬</span> 主理想与包含</summary><div>
+<p class="def">(a)=R ⇔ 1∈(a) ⇔ a 可逆；理想包含 (f)⊆(g) ⇔ g 整除 f（方向反着记）。</p>
+<p class="ex">例：Z₁₈ 中 gcd(5,18)=1，故 ([5])=Z₁₈；(x−3)⊆(x²−9) 不成立。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑭</span> 整数理想的生成元</summary><div>
+<p class="def">(a,b) = (gcd(a,b))，证双向包含 + Bézout；另有 ab = gcd·lcm。</p>
+<p class="ex">例：{18s+24t} = (gcd(18,24)) = (6)。</p>
+</div></details>
+</details>
+
+<details class="lvl1"><summary><span class="ar"></span>五、多项式环与不可约性<span class="hard">含 1 个难点</span></summary>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑮</span> 次数与带余除法</summary><div>
+<p class="def">域上 deg(fg) = deg f + deg g；带余除法 f = qg + r，r=0 或 deg r ＜ deg g。</p>
+<p class="ex">例：F₅ 中 (x+1)³ 除以 x²+x+2，商 x+2，余 4x+2。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑯</span> 余式定理与多项式同余</summary><div>
+<p class="def">f 除以 x−c 余 f(c)；f ∈ (x−c) ⇔ f(c) = 0；同余与加、减、乘相容。</p>
+<p class="ex">例：p(x) 除以 x+2 余 4 ⟹ p(−2) = 4。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑰</span> 不可约性<span class="hard">难点</span></summary><div>
+<p class="def">二次、三次不可约 ⇔ 无根；四次以上「无根」不能推出「不可约」。</p>
+<p class="ex">例：F₅ 中 x⁴+1 无根，但 x⁴+1 = (x²+2)(x²+3)，可约。</p>
+</div></details>
+</details>
+
+<details class="lvl1"><summary><span class="ar"></span>六、商环、素理想与有限域<span class="hard">含 2 个难点</span></summary>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑱</span> 商环的运算</summary><div>
+<p class="def">a+I = b+I ⇔ a−b ∈ I；零元是 I；(a+I)(b+I) = ab+I。</p>
+<p class="ex">例：Z/(5Z) 中 (6+5Z)+(2+5Z) = 3+5Z。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑲</span> 素理想与极大理想<span class="hard">难点</span></summary><div>
+<p class="def">R/I 是整环 ⇔ I 素；R/I 是域 ⇔ I 极大；极大 ⟹ 素（反之不然）。</p>
+<p class="ex">例：J=(x+3) 在 F₇[x] 中极大（一次不可约 + PID）。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">⑳</span> 代表元与计数</summary><div>
+<p class="def">F[x]/(f)（deg f=d）有 qᵈ 个元素；|L|=qⁿ ⟹ [L:F]=n。</p>
+<p class="ex">例：F₅[x]/(x³−2) 中一次代表元 5×4 = 20 个。</p>
+</div></details>
+<details class="lvl2"><summary><span class="ar"></span><span class="kno">㉑</span> 扩域与运算约化<span class="hard">难点</span></summary><div>
+<p class="def">α = x+(f)，由 f(α)=0 解出 α 的高次幂再代入降次；α² 未必是常数。</p>
+<p class="ex">例：F₅[x]/(x²+2)，β²=3，(1+β)(1+2β)=1+3β+6=2+3β。</p>
+</div></details>
+</details>
+
+<footer>内容源自两份练习卷与复习提纲 · 全部算例已验算</footer>
+</div>
+<script>
+function setAll(open){
+  document.querySelectorAll('details').forEach(function(d){ d.open = open; });
+}
+</script>
+</body>
+</html>
